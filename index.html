@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f1e6ce">
+  <meta name="description" content="A visual exploration of Karya: work made with care.">
+  <title>Karya — work made with care</title>
+  <style>
+    :root {
+      --paper: #f1e6ce;
+      --paper-light: #f8f0df;
+      --ink: #171612;
+      --blue: #24506f;
+      --blue-black: #142531;
+      --red: #ad3d31;
+      --ash: #c9c0ae;
+      --gold: #b48b35;
+      --green: #687861;
+      --maroon: #711f38;
+      --orchid: #c84978;
+      --display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --gutter: clamp(1.15rem, 3.2vw, 3.75rem);
+      --hairline: color-mix(in srgb, var(--ink) 28%, transparent);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 20rem;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgb(255 255 255 / 0.22), transparent 26rem),
+        repeating-linear-gradient(90deg, rgb(23 22 18 / 0.018) 0 1px, transparent 1px 4px),
+        var(--paper);
+      font-family: var(--display);
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: clamp(1.25rem, 2.7vw, 2.8rem);
+      width: 1px;
+      height: 100vh;
+      background: color-mix(in srgb, var(--red) 56%, transparent);
+      content: "";
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.18em;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    button {
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+      font: inherit;
+    }
+
+    ::selection {
+      background: var(--blue);
+      color: var(--paper-light);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: clamp(3.5rem, 8vh, 7rem) var(--gutter) clamp(3rem, 8vh, 6rem);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 1fr auto auto;
+      gap: 1.25rem clamp(0.6rem, 1.6vw, 1.5rem);
+      border-bottom: 1px solid var(--hairline);
+      isolation: isolate;
+    }
+
+    .masthead {
+      position: relative;
+      z-index: 1;
+      grid-column: 1 / -1;
+      align-self: start;
+      margin: 0;
+      font-size: clamp(7rem, 21vw, 22rem);
+      font-weight: 400;
+      letter-spacing: -0.075em;
+      line-height: 0.73;
+      white-space: nowrap;
+    }
+
+    .masthead::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      color: var(--blue);
+      content: "KARYA";
+      opacity: 0.28;
+      transform: translate(0.045em, 0.025em);
+      animation: register 1.45s cubic-bezier(.2, .8, .2, 1) 0.18s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes register {
+      to {
+        opacity: 0;
+        transform: translate(0, 0);
+      }
+    }
+
+    .hero-line {
+      grid-column: 1 / span 5;
+      align-self: end;
+      margin: 0;
+      max-width: 18ch;
+      font-size: clamp(1.8rem, 3.4vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+    }
+
+    .hero-origin {
+      grid-column: 1 / span 4;
+      margin: 0;
+      max-width: 28ch;
+      font-size: clamp(1rem, 1.35vw, 1.35rem);
+      line-height: 1.4;
+    }
+
+    .definition {
+      grid-column: 7 / -1;
+      grid-row: 2 / span 2;
+      align-self: end;
+      margin: 0 0 0.15em;
+      max-width: 18ch;
+      font-size: clamp(1.55rem, 3vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .definition em {
+      color: var(--blue);
+      font-weight: 400;
+    }
+
+    .definition a {
+      font-family: var(--ui);
+      font-size: 0.28em;
+      font-style: normal;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      vertical-align: 0.45em;
+    }
+
+    .proof-colours {
+      position: absolute;
+      bottom: clamp(1.15rem, 2.7vw, 2.4rem);
+      right: var(--gutter);
+      display: flex;
+      gap: clamp(0.28rem, 0.7vw, 0.7rem);
+    }
+
+    .proof-colours span {
+      width: clamp(1.25rem, 2.4vw, 2.75rem);
+      aspect-ratio: 1;
+      background: var(--swatch);
+    }
+
+    .words {
+      min-height: 88svh;
+      padding: clamp(6rem, 12vw, 12rem) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(5rem, auto));
+      gap: clamp(1.8rem, 5vw, 5rem) 1rem;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .word {
+      display: inline-flex;
+      width: fit-content;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .word strong {
+      font-size: clamp(3rem, 9vw, 10rem);
+      font-weight: 400;
+      letter-spacing: -0.06em;
+      line-height: 0.78;
+      transition: color 260ms ease;
+    }
+
+    .word > span {
+      margin-top: 0.8rem;
+      font-family: var(--ui);
+      font-size: clamp(0.72rem, 0.85vw, 0.9rem);
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    .multilingual {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.16em;
+    }
+
+    .multilingual span,
+    .multilingual i {
+      display: inline;
+      font: inherit;
+    }
+
+    .multilingual i {
+      font-style: normal;
+    }
+
+    .multilingual .script-chinese {
+      font-family: "Songti TC", "Noto Serif CJK TC", "STSong", serif;
+    }
+
+    .multilingual .script-tamil {
+      font-family: "Tamil Sangam MN", "Noto Serif Tamil", Latha, serif;
+    }
+
+    .word:hover strong,
+    .word:focus-visible strong {
+      color: var(--red);
+    }
+
+    .word-karya {
+      grid-column: 1 / span 9;
+      grid-row: 1;
+    }
+
+    .word-teliti {
+      grid-column: 6 / -1;
+      grid-row: 2;
+      color: var(--blue);
+    }
+
+    .word-cermat {
+      grid-column: 1 / span 7;
+      grid-row: 3;
+    }
+
+    .word-halus {
+      grid-column: 8 / -1;
+      grid-row: 3;
+      justify-self: end;
+      color: var(--red);
+    }
+
+    .word-budi {
+      grid-column: 3 / span 8;
+      grid-row: 4;
+      justify-self: center;
+      color: var(--gold);
+    }
+
+    .press {
+      position: relative;
+      min-height: 190svh;
+      padding: clamp(5rem, 9vw, 9rem) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(20, minmax(2.5rem, 1fr));
+      gap: clamp(0.55rem, 1.2vw, 1.25rem);
+      border-top: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .press-word {
+      grid-column: 1 / span 5;
+      grid-row: 1 / span 2;
+      align-self: start;
+      margin: 0;
+      color: var(--red);
+      font-size: clamp(4.4rem, 10.5vw, 12rem);
+      font-weight: 400;
+      letter-spacing: -0.06em;
+      line-height: 0.78;
+    }
+
+    .press-word span {
+      display: block;
+      margin-top: 1rem;
+      color: var(--ink);
+      font-family: var(--ui);
+      font-size: clamp(0.75rem, 1.05vw, 1rem);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .figure {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .figure > a:first-child {
+      min-height: 0;
+      flex: 1;
+      display: block;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--ash) 45%, transparent);
+      outline: 0 solid var(--red);
+      outline-offset: 0;
+      transition: outline-width 180ms ease, outline-offset 180ms ease;
+    }
+
+    .figure > a:first-child:hover,
+    .figure > a:first-child:focus-visible {
+      outline-width: 1px;
+      outline-offset: 5px;
+    }
+
+    .figure img {
+      object-fit: cover;
+      transition: transform 700ms cubic-bezier(.2, .8, .2, 1), filter 300ms ease;
+    }
+
+    .figure a:hover img,
+    .figure a:focus-visible img {
+      transform: scale(1.012);
+    }
+
+    .figure.preserve img {
+      object-fit: contain;
+    }
+
+    .figure.preserve > a:first-child {
+      background: transparent;
+    }
+
+    .citation {
+      display: block;
+      width: fit-content;
+      margin-top: 0.6rem;
+      font-family: var(--ui);
+      font-size: clamp(0.67rem, 0.76vw, 0.82rem);
+      letter-spacing: 0.015em;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .citation b {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .citation:hover,
+    .citation:focus-visible {
+      text-decoration: underline;
+    }
+
+    .press-1 {
+      grid-column: 1 / span 7;
+      grid-row: 4 / span 8;
+    }
+
+    .press-2 {
+      grid-column: 9 / -1;
+      grid-row: 2 / span 7;
+    }
+
+    .press-3 {
+      grid-column: 6 / span 5;
+      grid-row: 11 / span 8;
+    }
+
+    .press-4 {
+      grid-column: 1 / span 4;
+      grid-row: 14 / span 5;
+    }
+
+    .press-5 {
+      grid-column: 10 / -1;
+      grid-row: 10 / span 5;
+    }
+
+    .pressure-line {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      bottom: 0;
+      left: 58%;
+      width: 1px;
+      background: color-mix(in srgb, var(--blue) 38%, transparent);
+    }
+
+    .blue-room {
+      position: relative;
+      min-height: 115svh;
+      padding: clamp(5rem, 10vw, 10rem) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgb(52 100 132 / 0.36), transparent 28rem),
+        var(--blue-black);
+      color: var(--paper-light);
+    }
+
+    .blue-room::before {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 4px);
+      content: "";
+      pointer-events: none;
+    }
+
+    .vessel-main {
+      grid-column: 4 / span 6;
+      z-index: 1;
+      min-height: min(70svh, 54rem);
+    }
+
+    .vessel-main > a:first-child {
+      background: transparent;
+    }
+
+    .vessel-main img {
+      object-fit: contain;
+      filter: saturate(0.92) contrast(1.04);
+    }
+
+    .blue-room .citation b {
+      color: #82b4d6;
+    }
+
+    .glaze {
+      position: absolute;
+      width: clamp(4.5rem, 8.5vw, 9rem);
+      height: clamp(1.5rem, 3.6vw, 3.5rem);
+      padding: 0.45rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--glaze);
+      color: var(--label, var(--paper-light));
+      font-family: var(--ui);
+      font-size: clamp(0.62rem, 0.72vw, 0.78rem);
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    }
+
+    .glaze-1 { top: 19%; left: 8%; transform: rotate(-2deg); }
+    .glaze-2 { top: 32%; right: 7%; transform: rotate(1.5deg); }
+    .glaze-3 { bottom: 23%; left: 12%; transform: rotate(1deg); }
+    .glaze-4 { bottom: 12%; right: 14%; transform: rotate(-1.8deg); }
+    .glaze-5 { top: 12%; right: 23%; transform: rotate(0.8deg); }
+
+    .resist {
+      position: relative;
+      min-height: 205svh;
+      padding: clamp(6rem, 12vw, 12rem) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(20, minmax(3rem, 1fr));
+      gap: clamp(0.65rem, 1.5vw, 1.4rem);
+      overflow: hidden;
+      background: #11120f;
+      color: var(--paper-light);
+    }
+
+    .resist::after {
+      position: absolute;
+      top: 11%;
+      right: -11vw;
+      width: 38vw;
+      aspect-ratio: 1;
+      border: clamp(2.5rem, 7vw, 8rem) solid var(--maroon);
+      border-radius: 47% 53% 37% 63%;
+      content: "";
+      opacity: 0.4;
+      transform: rotate(23deg);
+      pointer-events: none;
+    }
+
+    .resist .citation b {
+      color: #79a8c9;
+    }
+
+    .art-1 {
+      grid-column: 1 / span 7;
+      grid-row: 1 / span 8;
+    }
+
+    .art-2 {
+      grid-column: 9 / -1;
+      grid-row: 4 / span 6;
+    }
+
+    .art-3 {
+      grid-column: 3 / span 5;
+      grid-row: 11 / span 8;
+    }
+
+    .art-4 {
+      grid-column: 9 / -1;
+      grid-row: 13 / span 5;
+    }
+
+    .dye-tests {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 5rem;
+      left: var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      height: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .dye-tests span {
+      display: flex;
+      align-items: flex-end;
+      padding: 0.4rem;
+      background: var(--dye);
+      color: var(--dye-label, var(--paper-light));
+      font-family: var(--ui);
+      font-size: clamp(0.52rem, 0.62vw, 0.68rem);
+      letter-spacing: 0.02em;
+    }
+
+    .crossing {
+      position: relative;
+      min-height: 190svh;
+      padding: clamp(6rem, 11vw, 11rem) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(20, minmax(2.8rem, 1fr));
+      gap: clamp(0.65rem, 1.4vw, 1.35rem);
+      overflow: hidden;
+    }
+
+    .crossing::before,
+    .crossing::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+
+    .crossing::before {
+      top: 5%;
+      bottom: 5%;
+      left: 31%;
+      width: 1px;
+      background: color-mix(in srgb, var(--ink) 32%, transparent);
+      box-shadow: 31vw 0 0 color-mix(in srgb, var(--ink) 22%, transparent);
+    }
+
+    .crossing::after {
+      top: 49%;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .textile-1 {
+      grid-column: 1 / span 6;
+      grid-row: 1 / span 7;
+    }
+
+    .textile-2 {
+      grid-column: 8 / -1;
+      grid-row: 3 / span 6;
+    }
+
+    .textile-3 {
+      grid-column: 2 / span 5;
+      grid-row: 11 / span 7;
+    }
+
+    .textile-4 {
+      grid-column: 8 / -1;
+      grid-row: 12 / span 6;
+    }
+
+    .kelingkam-study {
+      grid-column: 6 / span 4;
+      grid-row: 8 / span 4;
+      position: relative;
+      z-index: 2;
+      display: block;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(112deg, transparent 0 1.3rem, rgb(239 198 96 / 0.85) 1.35rem 1.42rem, transparent 1.48rem 2.75rem),
+        repeating-linear-gradient(22deg, transparent 0 2.2rem, rgb(180 139 53 / 0.72) 2.25rem 2.34rem, transparent 2.4rem 4.1rem),
+        #241f55;
+      color: var(--paper-light);
+      text-decoration: none;
+    }
+
+    .kelingkam-study span {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.65rem;
+      left: 0.75rem;
+      font-family: var(--ui);
+      font-size: clamp(0.63rem, 0.72vw, 0.78rem);
+      line-height: 1.3;
+    }
+
+    .material-word {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      font-size: clamp(2.2rem, 5.2vw, 6rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+      pointer-events: none;
+    }
+
+    .material-word small {
+      margin-top: 0.5rem;
+      font-family: var(--ui);
+      font-size: clamp(0.66rem, 0.76vw, 0.82rem);
+      letter-spacing: 0.03em;
+    }
+
+    .badan { top: 7%; right: 7%; color: var(--red); }
+    .kepala { top: 41%; left: 4%; color: var(--blue); }
+    .rebung { right: 4%; bottom: 35%; color: var(--gold); }
+    .tanah { bottom: 5%; left: 37%; }
+
+    .voices {
+      position: relative;
+      min-height: 210svh;
+      padding: clamp(6rem, 11vw, 11rem) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(20, minmax(3rem, 1fr));
+      gap: clamp(0.7rem, 1.5vw, 1.5rem);
+      overflow: hidden;
+      background: var(--paper-light);
+    }
+
+    .motto {
+      position: absolute;
+      z-index: 0;
+      top: 4%;
+      right: -0.05em;
+      margin: 0;
+      color: color-mix(in srgb, var(--blue) 18%, transparent);
+      font-size: clamp(5rem, 15vw, 17rem);
+      font-weight: 400;
+      letter-spacing: -0.075em;
+      line-height: 0.78;
+      white-space: nowrap;
+    }
+
+    .voice-1 {
+      grid-column: 1 / span 6;
+      grid-row: 2 / span 7;
+    }
+
+    .voice-2 {
+      grid-column: 8 / -1;
+      grid-row: 5 / span 6;
+    }
+
+    .voice-3 {
+      grid-column: 3 / span 6;
+      grid-row: 11 / span 7;
+    }
+
+    .voice-4 {
+      grid-column: 9 / -1;
+      grid-row: 13 / span 5;
+    }
+
+    .motto-note {
+      grid-column: 8 / -1;
+      grid-row: 19;
+      align-self: end;
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(1.7rem, 3.6vw, 4.4rem);
+      line-height: 0.95;
+      text-decoration: none;
+    }
+
+    .motto-note small {
+      display: block;
+      margin-top: 0.75rem;
+      color: var(--ink);
+      font-family: var(--ui);
+      font-size: clamp(0.7rem, 0.82vw, 0.88rem);
+      letter-spacing: 0.03em;
+    }
+
+    .palette {
+      display: grid;
+      min-height: 82svh;
+      grid-template-rows: 1.35fr 0.75fr 1.5fr 1.05fr 0.8fr 1fr;
+      background: var(--ink);
+    }
+
+    .colour {
+      position: relative;
+      width: 100%;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: var(--colour);
+      color: var(--colour-text, var(--paper-light));
+      cursor: copy;
+      font-family: var(--ui);
+      font-size: clamp(0.78rem, 1vw, 1rem);
+      letter-spacing: 0.05em;
+      text-align: left;
+      transition: padding-left 220ms ease;
+    }
+
+    .colour:hover,
+    .colour:focus-visible {
+      padding-left: calc(var(--gutter) + 1rem);
+      outline: 2px solid currentColor;
+      outline-offset: -5px;
+    }
+
+    .closing {
+      min-height: 92svh;
+      padding: clamp(5rem, 10vw, 10rem) var(--gutter);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .closing-inner {
+      width: min(100%, 70rem);
+    }
+
+    .closing h2 {
+      position: relative;
+      margin: 0;
+      font-size: clamp(5rem, 15vw, 14rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      line-height: 0.8;
+    }
+
+    .closing h2::before,
+    .closing h2::after {
+      position: absolute;
+      top: 50%;
+      width: 16%;
+      height: 1px;
+      background: var(--blue);
+      content: "";
+    }
+
+    .closing h2::before { left: 0; }
+    .closing h2::after { right: 0; }
+
+    .closing-tagline {
+      margin: 2.6rem 0 0;
+      font-size: clamp(1.5rem, 2.7vw, 3rem);
+    }
+
+    .closing-origin {
+      margin: 0.85rem auto 0;
+      max-width: 38ch;
+      font-size: clamp(1rem, 1.45vw, 1.35rem);
+      line-height: 1.4;
+    }
+
+    .rights {
+      margin: clamp(5rem, 10vw, 9rem) auto 0;
+      max-width: 72ch;
+      font-family: var(--ui);
+      font-size: clamp(0.66rem, 0.75vw, 0.8rem);
+      line-height: 1.55;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.1rem);
+      transition: opacity 720ms ease, transform 880ms cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .figure.failed > a:first-child {
+      min-height: 12rem;
+      background:
+        linear-gradient(135deg, transparent 49.5%, var(--hairline) 50%, transparent 50.5%),
+        color-mix(in srgb, var(--ash) 32%, transparent);
+    }
+
+    .figure.failed img {
+      display: none;
+    }
+
+    @media (max-width: 760px) {
+      body::before {
+        left: 0.72rem;
+      }
+
+      .hero {
+        min-height: 100svh;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: auto 1fr auto auto auto;
+        padding-top: 5rem;
+      }
+
+      .masthead {
+        grid-column: 1 / -1;
+        font-size: clamp(5rem, 26vw, 8.6rem);
+        line-height: 0.82;
+      }
+
+      .hero-line {
+        grid-column: 1 / -1;
+        grid-row: 3;
+      }
+
+      .hero-origin {
+        grid-column: 1 / span 5;
+        grid-row: 4;
+      }
+
+      .definition {
+        grid-column: 2 / -1;
+        grid-row: 5;
+        margin-top: 3rem;
+      }
+
+      .proof-colours {
+        right: auto;
+        bottom: 1.25rem;
+        left: var(--gutter);
+        transform: translateY(calc(100% + 0.25rem));
+      }
+
+      .words {
+        min-height: 100svh;
+        padding-top: 8rem;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(5, auto);
+      }
+
+      .word-karya,
+      .word-teliti,
+      .word-cermat,
+      .word-halus,
+      .word-budi {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+
+      .word-karya { grid-row: 1; }
+      .word-teliti { grid-row: 2; justify-self: end; }
+      .word-cermat { grid-row: 3; }
+      .word-halus { grid-row: 4; justify-self: end; }
+      .word-budi { grid-row: 5; }
+
+      .word strong {
+        font-size: clamp(3.2rem, 19vw, 6rem);
+      }
+
+      .word-karya strong {
+        font-size: clamp(3.2rem, 18vw, 5rem);
+      }
+
+      .multilingual {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.08em;
+      }
+
+      .multilingual i {
+        display: none;
+      }
+
+      .press,
+      .resist,
+      .crossing,
+      .voices {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 4.5rem;
+        padding-top: 7rem;
+        padding-bottom: 7rem;
+      }
+
+      .press-word {
+        margin-bottom: 1.5rem;
+      }
+
+      .press .figure,
+      .resist .figure,
+      .crossing .figure,
+      .voices .figure {
+        width: 100%;
+      }
+
+      .press .figure > a:first-child,
+      .resist .figure > a:first-child,
+      .crossing .figure > a:first-child,
+      .voices .figure > a:first-child {
+        min-height: 58svh;
+      }
+
+      .press-2,
+      .press-4,
+      .art-2,
+      .art-4,
+      .textile-2,
+      .textile-4,
+      .voice-2,
+      .voice-4 {
+        width: 82% !important;
+        align-self: flex-end;
+      }
+
+      .press-5,
+      .art-3,
+      .textile-3,
+      .voice-3 {
+        width: 88% !important;
+      }
+
+      .pressure-line,
+      .resist::after,
+      .crossing::before,
+      .crossing::after {
+        display: none;
+      }
+
+      .blue-room {
+        min-height: 110svh;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        padding-top: 7rem;
+        padding-bottom: 7rem;
+      }
+
+      .vessel-main {
+        grid-column: 1 / -1;
+        min-height: 68svh;
+      }
+
+      .glaze {
+        width: 4.6rem;
+        height: 2.3rem;
+      }
+
+      .glaze-1 { top: 8%; left: 4%; }
+      .glaze-2 { top: 20%; right: 3%; }
+      .glaze-3 { bottom: 17%; left: 2%; }
+      .glaze-4 { right: 5%; bottom: 8%; }
+      .glaze-5 { top: 7%; right: 22%; }
+
+      .dye-tests {
+        position: static;
+        width: 100%;
+        height: auto;
+        grid-template-columns: repeat(5, 1fr);
+        order: 10;
+      }
+
+      .dye-tests span {
+        min-height: 3.25rem;
+        overflow: hidden;
+        color: transparent;
+      }
+
+      .material-word {
+        position: static;
+        margin: 0;
+        pointer-events: auto;
+      }
+
+      .badan,
+      .kepala,
+      .rebung,
+      .tanah {
+        align-self: flex-start;
+      }
+
+      .kepala,
+      .tanah {
+        align-self: flex-end;
+        text-align: right;
+      }
+
+      .kelingkam-study {
+        width: 78%;
+        min-height: 45svh;
+        align-self: center;
+      }
+
+      .motto {
+        top: 2.25rem;
+        font-size: clamp(4.5rem, 20vw, 7rem);
+      }
+
+      .motto-note {
+        order: 10;
+      }
+
+      .palette {
+        min-height: 78svh;
+      }
+
+      .closing h2 {
+        letter-spacing: 0.05em;
+      }
+
+      .closing h2::before,
+      .closing h2::after {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="karya-title">
+      <h1 class="masthead" id="karya-title">KARYA</h1>
+      <p class="hero-line">Work made with care.</p>
+      <p class="hero-origin">A publication by two people whose collaboration began in Singapore.</p>
+      <p class="definition"><em>karya</em> — a work, creation, or authored piece <a href="https://prpm.dbp.gov.my/Cari1?d=178260&amp;keyword=karya" target="_blank" rel="noreferrer">PRPM ↗</a></p>
+      <div class="proof-colours" aria-hidden="true">
+        <span style="--swatch:#171612" title="#171612"></span>
+        <span style="--swatch:#24506f" title="#24506F"></span>
+        <span style="--swatch:#ad3d31" title="#AD3D31"></span>
+        <span style="--swatch:#b48b35" title="#B48B35"></span>
+        <span style="--swatch:#c9c0ae" title="#C9C0AE"></span>
+      </div>
+    </section>
+
+    <section class="words" aria-label="Words around Karya">
+      <div class="word word-karya reveal">
+        <strong class="multilingual"><span>KARYA</span><i>·</i><span>WORK</span><i>·</i><span class="script-chinese" lang="zh">作品</span><i>·</i><span class="script-tamil" lang="ta">படைப்பு</span></strong>
+        <span>work · creation · an authored piece · <a href="https://prpm.dbp.gov.my/Cari1?d=178260&amp;keyword=karya" target="_blank" rel="noreferrer">PRPM ↗</a> · <a href="https://dict.concised.moe.edu.tw/dictView.jsp?ID=37504&amp;la=0&amp;powerMode=1" target="_blank" rel="noreferrer">Mandarin ↗</a> · <a href="https://agarathi.com/word/%E0%AE%AA%E0%AE%9F%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81" target="_blank" rel="noreferrer">Tamil ↗</a></span>
+      </div>
+      <a class="word word-teliti reveal" href="https://prpm.dbp.gov.my/Cari1?d=175768&amp;keyword=teliti" target="_blank" rel="noreferrer">
+        <strong>TELITI</strong>
+        <span>meticulous · attentive ↗</span>
+      </a>
+      <a class="word word-cermat reveal" href="https://prpm.dbp.gov.my/Cari1?d=336480&amp;keyword=cermat" target="_blank" rel="noreferrer">
+        <strong>CERMAT</strong>
+        <span>considered · precise ↗</span>
+      </a>
+      <a class="word word-halus reveal" href="https://prpm.dbp.gov.my/Cari1?keyword=halus" target="_blank" rel="noreferrer">
+        <strong>HALUS</strong>
+        <span>fine · subtle · carefully executed ↗</span>
+      </a>
+      <a class="word word-budi reveal" href="https://prpm.dbp.gov.my/Cari1?d=72508&amp;keyword=akal+budi" target="_blank" rel="noreferrer">
+        <strong>BUDI</strong>
+        <span>judgment · character · human consideration ↗</span>
+      </a>
+    </section>
+
+    <section class="press" aria-label="Early Malay printing in Singapore">
+      <h2 class="press-word">CAP BATU<span>stone-stamping · lithographic printing</span></h2>
+      <div class="pressure-line" aria-hidden="true"></div>
+
+      <figure class="figure press-1 reveal">
+        <a href="https://biblioasia.nlb.gov.sg/all-sections/vol-13-issue-3-oct-dec-2017-early-malay-printing/" target="_blank" rel="noreferrer">
+          <img src="https://isomer-user-content.by.gov.sg/339/61e28d47-db95-474a-9a60-77b1f7ffbb88/02_malayprinting.png" alt="Two early Malay printed books from Singapore" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://biblioasia.nlb.gov.sg/all-sections/vol-13-issue-3-oct-dec-2017-early-malay-printing/" target="_blank" rel="noreferrer"><b>01</b> — Malay printed poetry and hikayat · National Library Board ↗</a>
+      </figure>
+
+      <figure class="figure press-2 reveal">
+        <a href="https://biblioasia.nlb.gov.sg/all-sections/vol-4-issue4-jan-2009-jawi-peranakkan-akbar-silam/" target="_blank" rel="noreferrer">
+          <img src="https://isomer-user-content.by.gov.sg/339/bc1e40ac-6f25-4239-8637-5c3e0fb2ac53/akbarjawi.jpg" alt="Jawi Peranakkan newspaper page from 1881" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://biblioasia.nlb.gov.sg/all-sections/vol-4-issue4-jan-2009-jawi-peranakkan-akbar-silam/" target="_blank" rel="noreferrer"><b>02</b> — Jawi Peranakkan, 18 April 1881 · National Library Board ↗</a>
+      </figure>
+
+      <figure class="figure press-3 reveal">
+        <a href="https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-3-oct-dec-2023-singapore-early-printing/" target="_blank" rel="noreferrer">
+          <img src="https://isomer-user-content.by.gov.sg/339/8fe2a799-2681-465a-a74a-b75cb033f892/cermin%20mata%20improved.jpg" alt="Decorated pages from Cermin Mata" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-3-oct-dec-2023-singapore-early-printing/" target="_blank" rel="noreferrer"><b>03</b> — Cermin Mata · National Library Board ↗</a>
+      </figure>
+
+      <figure class="figure press-4 reveal">
+        <a href="https://biblioasia.nlb.gov.sg/all-sections/vol-13-issue-3-oct-dec-2017-early-malay-printing/" target="_blank" rel="noreferrer">
+          <img src="https://isomer-user-content.by.gov.sg/339/25942a3c-c861-4aa8-b0c6-259acec457ed/01_malayprinting.png" alt="Kampong Gelam and early Malay printing composite" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://biblioasia.nlb.gov.sg/all-sections/vol-13-issue-3-oct-dec-2017-early-malay-printing/" target="_blank" rel="noreferrer"><b>04</b> — Kampong Gelam and the early Malay press · National Library Board ↗</a>
+      </figure>
+
+      <figure class="figure press-5 reveal">
+        <a href="https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-3-oct-dec-2023-singapore-early-printing/" target="_blank" rel="noreferrer">
+          <img src="https://isomer-user-content.by.gov.sg/339/576b3b2b-a3bc-4d19-941f-2c8029c94daa/hikayat%20improved3.jpg" alt="Frontispiece and pages of Hikayat Abdullah" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-3-oct-dec-2023-singapore-early-printing/" target="_blank" rel="noreferrer"><b>05</b> — Hikayat Abdullah · National Library Board ↗</a>
+      </figure>
+    </section>
+
+    <section class="blue-room" aria-label="Iskandar Jalil ceramic studies">
+      <figure class="figure preserve vessel-main reveal" data-drift="4">
+        <a href="https://www.esplanade.com/offstage/series/tributesg/visual-arts/iskandar-jalil" target="_blank" rel="noreferrer">
+          <img src="https://edge.sitecorecloud.io/theesplanad5789-esplanade9e9b-prod2dbd-27bc/media/project/offstage/know-the-artists/iskandar-jalil/iskandar-jalil-19.jpg?h=567&amp;iar=0&amp;w=645" alt="Gasing teapot by Iskandar Jalil" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.esplanade.com/offstage/series/tributesg/visual-arts/iskandar-jalil" target="_blank" rel="noreferrer"><b>06</b> — Gasing teapot, Iskandar Jalil, 2002 · Esplanade ↗</a>
+      </figure>
+      <span class="glaze glaze-1" style="--glaze:#24506f">#24506F</span>
+      <span class="glaze glaze-2" style="--glaze:#26343d">#26343D</span>
+      <span class="glaze glaze-3" style="--glaze:#a45e43">#A45E43</span>
+      <span class="glaze glaze-4" style="--glaze:#687861">#687861</span>
+      <span class="glaze glaze-5" style="--glaze:#d7d0c1;--label:#171612">#D7D0C1</span>
+    </section>
+
+    <section class="resist" aria-label="Batik and abstraction">
+      <figure class="figure preserve art-1 reveal" data-drift="3">
+        <a href="https://www.postcolonialweb.org/singapore/arts/painters/latiff/1.html" target="_blank" rel="noreferrer">
+          <img src="https://www.postcolonialweb.org/singapore/arts/painters/latiff/1.jpg" alt="Wandering Series 8/79 by Jaafar Latiff" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.postcolonialweb.org/singapore/arts/painters/latiff/1.html" target="_blank" rel="noreferrer"><b>07</b> — Wandering Series 8/79, Jaafar Latiff, 1979 · Singapore Art Museum / NUS ↗</a>
+      </figure>
+
+      <figure class="figure preserve art-2 reveal" data-drift="-4">
+        <a href="https://www.nationalgallery.sg/sg/en/visit/tours/audio-guide.stop.html/Singapore-Stories/7.html?lang=English" target="_blank" rel="noreferrer">
+          <img src="https://www.nationalgallery.sg/content/dam/national-collections-artworks/national-collection/jaafar-latiff/p/P-0954.tif/_jcr_content/renditions/cq5dam.web.1280.1280.jpeg" alt="Vision 1/86 by Jaafar Latiff" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.nationalgallery.sg/sg/en/visit/tours/audio-guide.stop.html/Singapore-Stories/7.html?lang=English" target="_blank" rel="noreferrer"><b>08</b> — Vision 1/86, Jaafar Latiff, 1986 · National Gallery Singapore ↗</a>
+      </figure>
+
+      <figure class="figure preserve art-3 reveal" data-drift="4">
+        <a href="https://www.esplanade.com/offstage/series/tributesg/visual-arts/sarkasi-said" target="_blank" rel="noreferrer">
+          <img src="https://edge.sitecorecloud.io/theesplanad5789-esplanade9e9b-prod2dbd-27bc/media/project/offstage/know-the-artists/sarkasi-said/sarkasi-said-04.jpg?h=567&amp;iar=0&amp;w=387" alt="Full Moon by Sarkasi Said" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.esplanade.com/offstage/series/tributesg/visual-arts/sarkasi-said" target="_blank" rel="noreferrer"><b>09</b> — Full Moon, Sarkasi Said, 1989 · Esplanade ↗</a>
+      </figure>
+
+      <figure class="figure preserve art-4 reveal" data-drift="-3">
+        <a href="https://www.nationalgallery.sg/sg/en/our-collections/search-collection.artwork.html/national-collection/sarkasi-tzee-said/1996/1996-00222.tif.html" target="_blank" rel="noreferrer">
+          <img src="https://www.nationalgallery.sg/content/dam/national-collections-artworks/national-collection/sarkasi-tzee-said/1996/1996-00222.tif/_jcr_content/renditions/cq5dam.web.1280.1280.jpeg" alt="Voices of the Soul by Sarkasi Said" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.nationalgallery.sg/sg/en/our-collections/search-collection.artwork.html/national-collection/sarkasi-tzee-said/1996/1996-00222.tif.html" target="_blank" rel="noreferrer"><b>10</b> — Voices of the Soul, Sarkasi Said, 1996 · National Gallery Singapore ↗</a>
+      </figure>
+
+      <div class="dye-tests">
+        <span style="--dye:#10110f">#10110F</span>
+        <span style="--dye:#77953b">#77953B</span>
+        <span style="--dye:#d4a62a;--dye-label:#171612">#D4A62A</span>
+        <span style="--dye:#b94432">#B94432</span>
+        <span style="--dye:#2e628f">#2E628F</span>
+        <span style="--dye:#162d4a">#162D4A</span>
+        <span style="--dye:#f3e4c4;--dye-label:#171612">#F3E4C4</span>
+        <span style="--dye:#c84978">#C84978</span>
+        <span style="--dye:#255842">#255842</span>
+        <span style="--dye:#711f38">#711F38</span>
+      </div>
+    </section>
+
+    <section class="crossing" aria-label="Textile, weaving and carving studies">
+      <span class="material-word badan">BADAN<small>body · central field</small></span>
+      <span class="material-word kepala">KEPALA<small>head · principal end</small></span>
+      <span class="material-word rebung">PUCUK REBUNG<small>bamboo shoot</small></span>
+      <span class="material-word tanah">TANAH<small>earth · land</small></span>
+
+      <figure class="figure textile-1 reveal">
+        <a href="https://commons.wikimedia.org/wiki/File:Sarong_%28kain_Songket%29_%28Indonesia%29%2C_early_19th_century_%28CH_18345561%29.jpg" target="_blank" rel="noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Sarong_%28kain_Songket%29_%28Indonesia%29%2C_early_19th_century_%28CH_18345561%29.jpg/1920px-Sarong_%28kain_Songket%29_%28Indonesia%29%2C_early_19th_century_%28CH_18345561%29.jpg" alt="Early nineteenth-century Indonesian songket sarong" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://commons.wikimedia.org/wiki/File:Sarong_%28kain_Songket%29_%28Indonesia%29%2C_early_19th_century_%28CH_18345561%29.jpg" target="_blank" rel="noreferrer"><b>11</b> — Songket sarong, Indonesia, early 19th century · Cooper Hewitt / Public Domain ↗</a>
+      </figure>
+
+      <figure class="figure textile-2 reveal">
+        <a href="https://commons.wikimedia.org/wiki/File:Houtsnijwerk_uit_de_Padangsche_Bovenlanden.jpg" target="_blank" rel="noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Houtsnijwerk_uit_de_Padangsche_Bovenlanden.jpg" alt="Minangkabau woodcarving from the Padang Highlands" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://commons.wikimedia.org/wiki/File:Houtsnijwerk_uit_de_Padangsche_Bovenlanden.jpg" target="_blank" rel="noreferrer"><b>12</b> — Minangkabau woodcarving, c. 1910 · Tropenmuseum / CC BY 4.0 ↗</a>
+      </figure>
+
+      <a class="kelingkam-study reveal" href="https://www.roots.gov.sg/Collection-Landing/listing/1466927" target="_blank" rel="noreferrer" aria-label="Kelingkam shawl at Roots">
+        <span><b>13</b> — Kelingkam shawl, early 20th century · Malay Heritage Centre ↗</span>
+      </a>
+
+      <figure class="figure textile-3 reveal">
+        <a href="https://commons.wikimedia.org/wiki/File:Ketupat_weaving_1.jpg" target="_blank" rel="noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Ketupat_weaving_1.jpg" alt="Hands weaving a ketupat casing" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://commons.wikimedia.org/wiki/File:Ketupat_weaving_1.jpg" target="_blank" rel="noreferrer"><b>14</b> — Ketupat weaving, Gunawan Kartapranata, 2019 · CC BY-SA 4.0 ↗</a>
+      </figure>
+
+      <figure class="figure preserve textile-4 reveal">
+        <a href="https://commons.wikimedia.org/wiki/File:Initial_pages_of_the_Taj_al-Salatin%2C_%E2%80%98The_Crown_of_Kings%E2%80%99%2C_a_Malay_%E2%80%98mirror_for_princes%E2%80%99.jpg" target="_blank" rel="noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Initial_pages_of_the_Taj_al-Salatin%2C_%E2%80%98The_Crown_of_Kings%E2%80%99%2C_a_Malay_%E2%80%98mirror_for_princes%E2%80%99.jpg/1920px-Initial_pages_of_the_Taj_al-Salatin%2C_%E2%80%98The_Crown_of_Kings%E2%80%99%2C_a_Malay_%E2%80%98mirror_for_princes%E2%80%99.jpg" alt="Initial pages of the Malay manuscript Taj al-Salatin" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://commons.wikimedia.org/wiki/File:Initial_pages_of_the_Taj_al-Salatin%2C_%E2%80%98The_Crown_of_Kings%E2%80%99%2C_a_Malay_%E2%80%98mirror_for_princes%E2%80%99.jpg" target="_blank" rel="noreferrer"><b>15</b> — Taj al-Salatin, copied in Penang, 1824 · British Library / CC0 ↗</a>
+      </figure>
+    </section>
+
+    <section class="voices" aria-label="Contemporary artists and many hands">
+      <p class="motto" aria-hidden="true">SECITA MENCIPTA</p>
+
+      <figure class="figure preserve voice-1 reveal" data-drift="3">
+        <a href="https://www.nationalgallery.sg/sg/en/visit/tours/audio-guide.stop.html/Slow-Art-Guide/5.html?lang=English" target="_blank" rel="noreferrer">
+          <img src="https://www.nationalgallery.sg/content/dam/national-collections-artworks/national-collection/abdul-ghani-hamid/p/P-0233%20(cropped).jpg/_jcr_content/renditions/cq5dam.web.1280.1280.jpeg" alt="The Face in Meditation by Abdul Ghani Hamid" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.nationalgallery.sg/sg/en/visit/tours/audio-guide.stop.html/Slow-Art-Guide/5.html?lang=English" target="_blank" rel="noreferrer"><b>16</b> — The Face in Meditation, Abdul Ghani Hamid, 1975 · National Gallery Singapore ↗</a>
+      </figure>
+
+      <figure class="figure voice-2 reveal" data-drift="-3">
+        <a href="https://www.singaporeartmuseum.sg/About/Our-Collection/Portrait-No-1-to-5" target="_blank" rel="noreferrer">
+          <img src="https://www.singaporeartmuseum.sg/-/media/SAM/Images/Portrait-No-1-to-5-Moyang-Series-by-Fyerool-Darma-Hero.jpg?w=1920&amp;hash=2A144329F3B559C95B98008B90D44EBD" alt="Portrait No. 1 to 5 from the Moyang Series by fyerool darma" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.singaporeartmuseum.sg/About/Our-Collection/Portrait-No-1-to-5" target="_blank" rel="noreferrer"><b>17</b> — Portrait No. 1 to 5 (Moyang Series), fyerool darma, 2015 · Singapore Art Museum ↗</a>
+      </figure>
+
+      <figure class="figure voice-3 reveal" data-drift="4">
+        <a href="https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Residues-and-Remixes" target="_blank" rel="noreferrer">
+          <img src="https://www.singaporeartmuseum.sg/-/media/SAM/Images/SAM-Contemporary/Residues-and-Remixes/Highlights/Total-Output_1920x1440.png?w=1920&amp;hash=C4038943171A8EB6DAFE8030824C5637" alt="Total Output by fyerool darma and collaborators" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Residues-and-Remixes" target="_blank" rel="noreferrer"><b>18</b> — Total Output, fyerool darma and collaborators, 2023 · Singapore Art Museum ↗</a>
+      </figure>
+
+      <figure class="figure voice-4 reveal" data-drift="-4">
+        <a href="https://www.esplanade.com/offstage/articles/2021/ceramics-and-architecture-in-sea" target="_blank" rel="noreferrer">
+          <img src="https://edge.sitecorecloud.io/theesplanad5789-esplanade9e9b-prod2dbd-27bc/media/project/offstage/explore-the-arts/ceramics-and-architecture-sea/ceramics_architecture_sea_candy_garden_01_752x470.jpg?h=470&amp;iar=0&amp;w=752" alt="Candy Garden installation by Ahmad Abu Bakar" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a class="citation" href="https://www.esplanade.com/offstage/articles/2021/ceramics-and-architecture-in-sea" target="_blank" rel="noreferrer"><b>19</b> — Candy Garden, Ahmad Abu Bakar, 2021 · Esplanade ↗</a>
+      </figure>
+
+      <a class="motto-note" href="https://www.esplanade.com/offstage/arts/abdul-ghani-hamid" target="_blank" rel="noreferrer">SECITA MENCIPTA<small>Together We Create — APAD · Abdul Ghani Hamid / Esplanade ↗</small></a>
+    </section>
+
+    <section class="palette" aria-label="Karya colour study">
+      <button class="colour" type="button" data-colour="#171612" style="--colour:#171612">#171612</button>
+      <button class="colour" type="button" data-colour="#F1E6CE" style="--colour:#f1e6ce;--colour-text:#171612">#F1E6CE</button>
+      <button class="colour" type="button" data-colour="#24506F" style="--colour:#24506f">#24506F</button>
+      <button class="colour" type="button" data-colour="#AD3D31" style="--colour:#ad3d31">#AD3D31</button>
+      <button class="colour" type="button" data-colour="#C9C0AE" style="--colour:#c9c0ae;--colour-text:#171612">#C9C0AE</button>
+      <button class="colour" type="button" data-colour="#B48B35" style="--colour:#b48b35;--colour-text:#171612">#B48B35</button>
+    </section>
+
+    <footer class="closing">
+      <div class="closing-inner">
+        <h2>KARYA</h2>
+        <p class="closing-tagline">Work made with care.</p>
+        <p class="closing-origin">A publication by two people whose collaboration began in Singapore.</p>
+        <p class="rights">Images remain the work of their artists and collections. Each image links to its source; institutional references are presented for non-commercial visual research. Public-domain and Creative Commons works retain their adjacent licence citations.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const reveals = document.querySelectorAll('.reveal');
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      reveals.forEach((element) => element.classList.add('visible'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      reveals.forEach((element) => revealObserver.observe(element));
+    }
+
+    document.querySelectorAll('.figure img').forEach((image) => {
+      image.addEventListener('error', () => image.closest('.figure')?.classList.add('failed'));
+    });
+
+    document.querySelectorAll('.colour').forEach((strip) => {
+      const value = strip.dataset.colour;
+      strip.setAttribute('aria-label', `Copy ${value}`);
+      strip.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(value);
+          strip.setAttribute('aria-label', `Copied ${value}`);
+          window.setTimeout(() => strip.setAttribute('aria-label', `Copy ${value}`), 1200);
+        } catch {
+          strip.setAttribute('aria-label', value);
+        }
+      });
+    });
+
+    if (!reducedMotion.matches) {
+      const drifting = [...document.querySelectorAll('[data-drift]')];
+      let ticking = false;
+
+      const updateDrift = () => {
+        const viewportMiddle = window.innerHeight / 2;
+        drifting.forEach((element) => {
+          const bounds = element.getBoundingClientRect();
+          const distance = (bounds.top + bounds.height / 2 - viewportMiddle) / window.innerHeight;
+          const amount = Number(element.dataset.drift || 0);
+          element.style.translate = `0 ${Math.max(-1, Math.min(1, distance)) * amount}px`;
+        });
+        ticking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateDrift);
+      }, { passive: true });
+      updateDrift();
+    }
+  </script>
+</body>
+</html>
